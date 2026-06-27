@@ -35,7 +35,7 @@ public class Ticket {
     private TicketType ticketType;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @Column(name = "purchases_id")
+    @JoinColumn(name = "purchaser_id")
     private User purchaser;
 
     @OneToMany( mappedBy = "ticket", cascade = CascadeType.ALL)

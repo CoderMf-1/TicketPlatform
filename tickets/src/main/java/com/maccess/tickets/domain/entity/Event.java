@@ -30,10 +30,10 @@ public class Event {
     @Column(name = "name",nullable = false)
     private String name;
 
-    @Column(name = "start")
+    @Column(name = "event_start")
     private LocalDateTime start;
 
-    @Column(name = "end")
+    @Column(name = "event_end")
     private LocalDateTime end;
 
     @Column(name = "venue",nullable = false)
@@ -61,7 +61,7 @@ public class Event {
 
 
     @OneToMany(mappedBy = "event" ,cascade = CascadeType.ALL)
-    private List<User> ticketTypes = new ArrayList<>();
+    private List<TicketType> ticketTypes = new ArrayList<>();
 
     @CreatedDate
     @Column(name = "created_At",nullable = false,updatable = false)
